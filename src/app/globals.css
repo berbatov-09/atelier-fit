@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --bg-sheet: #f8f7f4;
+  --bg-card: #ffffff;
+  --bg-muted: #f1efe9;
+  --ink-primary: #171716;
+  --ink-secondary: #615f59;
+  --border-hairline: #dfdbd2;
+  --border-subtle: #ece9e2;
+  --accent: #3a4e43;
+  --accent-ink: #f8f7f4;
+  --accent-soft: #eef2ef;
+  --skeleton-bone: #2c2b28;
+  --skeleton-joint: #3a4e43;
+  --skeleton-guide: #8c887f;
+}
+
+html.dark {
+  --bg-sheet: #111110;
+  --bg-card: #191917;
+  --bg-muted: #222220;
+  --ink-primary: #f2efe9;
+  --ink-secondary: #a19e95;
+  --border-hairline: #2e2d2a;
+  --border-subtle: #252422;
+  --accent: #7fa38e;
+  --accent-ink: #111110;
+  --accent-soft: rgba(127, 163, 142, 0.14);
+  --skeleton-bone: #dcd8cf;
+  --skeleton-joint: #7fa38e;
+  --skeleton-guide: #7e7b73;
+}
+
+@theme inline {
+  --color-background: var(--bg-sheet);
+  --color-foreground: var(--ink-primary);
+  --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+}
+
+body {
+  background-color: var(--bg-sheet);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* Remove number input spinners for a clean tailoring-sheet look */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
