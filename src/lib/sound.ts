@@ -4,6 +4,7 @@ let audioCtx: AudioContext | null = null;
 let soundEnabled = true;
 let lastMeasureTickAt = 0;
 let lastMatchChimeAt = 0;
+let lastZoomSoundAt = 0;
 
 export function setSoundEnabled(enabled: boolean) {
   soundEnabled = enabled;
@@ -28,6 +29,24 @@ function getContext(): AudioContext | null {
     void audioCtx.resume().catch(() => {});
   }
   return audioCtx;
+}
+
+let unlockBound = false;
+export function bindMobileAudioUnlock() {
+  if (unlockBound || typeof window === "undefined") return;
+  unlockBound = true;
+
+  const unlock = () => {
+    const ctx = getContext();
+    if (ctx && ctx.state === "suspended") {
+      void ctx.resume().catch(() => {});
+    }
+    window.removeEventListener("touchstart", unlock);
+    window.removeEventListener("pointerdown", unlock);
+  };
+
+  window.addEventListener("touchstart", unlock, { passive: true });
+  window.addEventListener("pointerdown", unlock, { passive: true });
 }
 
 export function playSwitchClick() {
@@ -156,4 +175,98 @@ export function playMatchChime() {
     osc.start(start);
     osc.stop(start + 0.2);
   });
+}
+
+/**
+ * Ascending resonant "voooom" sweep for zooming in.
+ */
+export function playZoomIn() {
+  const nowMs = Date.now();
+  if (nowMs - lastZoomSoundAt < 170) return;
+  lastZoomSoundAt = nowMs;
+
+  const ctx = getContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+  const duration = 0.26;
+
+  const subOsc = ctx.createOscillator();
+  const overtoneOsc = ctx.createOscillator();
+  const filter = ctx.createBiquadFilter();
+  const gain = ctx.createGain();
+
+  subOsc.type = "sawtooth";
+  subOsc.frequency.setValueAtTime(110, now);
+  subOsc.frequency.exponentialRampToValueAtTime(285, now + duration);
+
+  overtoneOsc.type = "triangle";
+  overtoneOsc.frequency.setValueAtTime(220, now);
+  overtoneOsc.frequency.exponentialRampToValueAtTime(570, now + duration);
+
+  filter.type = "lowpass";
+  filter.Q.setValueAtTime(3.2, now);
+  filter.frequency.setValueAtTime(260, now);
+  filter.frequency.exponentialRampToValueAtTime(1450, now + duration);
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(0.045, now + 0.035);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+  subOsc.connect(filter);
+  overtoneOsc.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+
+  subOsc.start(now);
+  overtoneOsc.start(now);
+  subOsc.stop(now + duration + 0.02);
+  overtoneOsc.stop(now + duration + 0.02);
+}
+
+/**
+ * Descending resonant "moooooooov" sweep for zooming out.
+ */
+export function playZoomOut() {
+  const nowMs = Date.now();
+  if (nowMs - lastZoomSoundAt < 170) return;
+  lastZoomSoundAt = nowMs;
+
+  const ctx = getContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+  const duration = 0.34;
+
+  const mainOsc = ctx.createOscillator();
+  const subOsc = ctx.createOscillator();
+  const filter = ctx.createBiquadFilter();
+  const gain = ctx.createGain();
+
+  mainOsc.type = "sawtooth";
+  mainOsc.frequency.setValueAtTime(310, now);
+  mainOsc.frequency.exponentialRampToValueAtTime(84, now + duration);
+
+  subOsc.type = "triangle";
+  subOsc.frequency.setValueAtTime(155, now);
+  subOsc.frequency.exponentialRampToValueAtTime(62, now + duration);
+
+  filter.type = "lowpass";
+  filter.Q.setValueAtTime(3.6, now);
+  filter.frequency.setValueAtTime(1350, now);
+  filter.frequency.exponentialRampToValueAtTime(190, now + duration);
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(0.048, now + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+  mainOsc.connect(filter);
+  subOsc.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+
+  mainOsc.start(now);
+  subOsc.start(now);
+  mainOsc.stop(now + duration + 0.02);
+  subOsc.stop(now + duration + 0.02);
 }

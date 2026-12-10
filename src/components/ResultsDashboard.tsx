@@ -117,14 +117,14 @@ export function ResultsDashboard({
 
         {/* Search, Sort & Compartment Expand Controls */}
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="relative flex-1 sm:w-52 sm:flex-none">
+          <div className="relative w-full sm:w-52 sm:flex-none">
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter by brand..."
               aria-label="Filter by brand name"
-              className="w-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]/60 focus:border-[var(--accent)] focus:outline-none"
+              className="w-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]/60 focus:border-[var(--accent)] focus:outline-none sm:text-xs"
             />
           </div>
 
@@ -148,7 +148,7 @@ export function ResultsDashboard({
                     if (sortMode !== opt.value) playSwitchClick();
                     setSortMode(opt.value);
                   }}
-                  className={`px-3 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors ${
+                  className={`px-3 py-2.5 font-mono text-[11px] uppercase tracking-wider transition-colors sm:py-2 ${
                     active
                       ? "bg-[var(--ink-primary)] text-[var(--bg-card)]"
                       : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -164,7 +164,7 @@ export function ResultsDashboard({
             <button
               type="button"
               onClick={handleToggleAll}
-              className="border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-secondary)] transition-colors hover:border-[var(--ink-primary)]/40 hover:text-[var(--ink-primary)]"
+              className="border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2.5 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-secondary)] transition-colors hover:border-[var(--ink-primary)]/40 hover:text-[var(--ink-primary)] sm:py-2"
             >
               {allExpanded ? "Collapse all" : "Expand all"}
             </button>

@@ -203,7 +203,7 @@ export function MeasurementPanel({
                       if (gender !== opt.value) playSwitchClick();
                       onGenderChange(opt.value);
                     }}
-                    className={`py-2 text-xs font-medium transition-colors ${
+                    className={`py-2.5 text-xs font-medium transition-colors sm:py-2 ${
                       active
                         ? "bg-[var(--ink-primary)] text-[var(--bg-card)]"
                         : "bg-[var(--bg-card)] text-[var(--ink-primary)] hover:bg-[var(--bg-muted)]"
@@ -236,7 +236,7 @@ export function MeasurementPanel({
                       if (category !== opt.value) playSwitchClick();
                       onCategoryChange(opt.value);
                     }}
-                    className={`py-2 text-xs font-medium transition-colors ${
+                    className={`py-2.5 text-xs font-medium transition-colors sm:py-2 ${
                       active
                         ? "bg-[var(--ink-primary)] text-[var(--bg-card)]"
                         : "bg-[var(--bg-card)] text-[var(--ink-primary)] hover:bg-[var(--bg-muted)]"
@@ -271,7 +271,7 @@ export function MeasurementPanel({
                     if (fitPreference !== opt.value) playSwitchClick();
                     onFitPreferenceChange(opt.value);
                   }}
-                  className={`px-2 py-2 text-center transition-colors ${
+                  className={`px-2 py-2.5 text-center transition-colors sm:py-2 ${
                     active
                       ? "bg-[var(--accent)] text-[var(--accent-ink)]"
                       : "bg-[var(--bg-card)] text-[var(--ink-primary)] hover:bg-[var(--bg-muted)]"
@@ -324,7 +324,8 @@ export function MeasurementPanel({
                   key={field.key}
                   onMouseEnter={() => onActiveMetricChange(field.key)}
                   onMouseLeave={() => onActiveMetricChange(null)}
-                  className={`flex items-center justify-between gap-2 border px-3 py-2.5 transition-colors focus-within:border-[var(--accent)] focus-within:bg-[var(--bg-sheet)] ${
+                  onTouchStart={() => onActiveMetricChange(field.key)}
+                  className={`flex items-center justify-between gap-2 border px-3 py-3 transition-colors focus-within:border-[var(--accent)] focus-within:bg-[var(--bg-sheet)] sm:py-2.5 ${
                     primary
                       ? "border-[var(--accent)]/40 bg-[var(--accent-soft)]/35"
                       : "border-[var(--border-hairline)] bg-[var(--bg-card)]"
@@ -369,7 +370,7 @@ export function MeasurementPanel({
                         handleInputChange(field.key, e.target.value)
                       }
                       onBlur={() => handleInputBlur(field.key)}
-                      className="w-16 border-b border-[var(--border-hairline)] bg-transparent py-0.5 text-right font-mono text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]/40 focus:border-[var(--accent)] focus:outline-none"
+                      className="w-20 border-b border-[var(--border-hairline)] bg-transparent py-0.5 text-right font-mono text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-secondary)]/40 focus:border-[var(--accent)] focus:outline-none sm:w-16 sm:text-sm"
                     />
                     <span className="w-4 font-mono text-[11px] text-[var(--ink-secondary)]">
                       {unit}

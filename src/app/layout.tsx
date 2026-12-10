@@ -1,10 +1,16 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Atelier Fit — Cross-Brand Clothing Size Index",
+  title: "UnisizeFit — Cross-Brand Clothing Size Index",
   description:
     "Editorial clothing size recommender across Zara, H&M, Uniqlo, Levi's, Nike, and Marks & Spencer based on your tailored body measurements.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({

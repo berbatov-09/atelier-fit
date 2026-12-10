@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import {
+  bindMobileAudioUnlock,
   playMatchChime,
   playSwitchClick,
   playThemeSwitch,
@@ -28,7 +29,8 @@ import { BodySkeletonPreview } from "./BodySkeletonPreview";
 import { MeasurementPanel } from "./MeasurementPanel";
 import { ResultsDashboard } from "./ResultsDashboard";
 
-const STORAGE_KEY = "atelier-fit:profile:v2";
+const STORAGE_KEY = "unisizefit:profile:v1";
+const LEGACY_STORAGE_KEY = "atelier-fit:profile:v2";
 
 type ThemeMode = "light" | "dark";
 
@@ -135,7 +137,9 @@ function subscribeProfile(callback: () => void): () => void {
 
 function getClientProfileSnapshot(): StoredProfile {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (raw !== cachedRawProfile) {
       cachedRawProfile = raw;
       cachedProfile = raw ? sanitizeProfile(JSON.parse(raw)) : DEFAULT_PROFILE;
@@ -193,9 +197,10 @@ export function TailorMatchApp() {
     document.documentElement.classList.toggle("dark", profile.theme === "dark");
   }, [profile.theme, hasHydrated]);
 
-  // Sync sound engine flag
+  // Sync sound engine flag & bind mobile audio unlock
   useEffect(() => {
     setSoundEnabled(profile.soundOn);
+    bindMobileAudioUnlock();
   }, [profile.soundOn]);
 
   const hasMeasurements = useMemo(
@@ -334,13 +339,13 @@ export function TailorMatchApp() {
     <div className="min-h-screen bg-[var(--bg-sheet)] text-[var(--ink-primary)] transition-colors duration-200">
       {/* Editorial Masthead */}
       <header className="border-b border-[var(--border-hairline)] bg-[var(--bg-sheet)]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-6 sm:flex-row sm:items-end sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:py-6">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--ink-secondary)]">
               Cross-Brand Sizing &amp; Tailoring Index
             </p>
             <h1 className="mt-1 font-serif text-3xl font-normal tracking-tight text-[var(--ink-primary)] sm:text-4xl">
-              Atelier Fit
+              UnisizeFit
             </h1>
           </div>
 
@@ -408,7 +413,7 @@ export function TailorMatchApp() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-7xl space-y-10 px-5 py-8 sm:px-8">
+      <main className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:space-y-10 sm:px-8 sm:py-8">
         {/* Studio Row: Body Profile + Live Skeleton Model Side-by-Side */}
         <section className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
